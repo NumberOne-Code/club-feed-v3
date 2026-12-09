@@ -86,7 +86,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface px-page-margin pt-10 pb-8 flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[100dvh] w-full max-w-[390px] mx-auto bg-light-surface px-page-margin pt-10 pb-8 flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
     <main class="flex flex-col">
       <!-- Header Row -->
       <header class="flex items-start justify-between gap-gutter-md">
@@ -141,7 +141,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
     <!-- Primary Action -->
-    <footer>
+    <footer class="sticky bottom-0 z-10 bg-light-surface pt-gutter-md">
       <!-- COMPONENT: button-primary -->
       <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="location.href='screen_2.html'" class="w-full h-[52px] px-gutter-xl bg-primary text-on-primary rounded-md font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change hover:opacity-95 active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
         <span data-design-text-token="label-lg">Verify</span>
