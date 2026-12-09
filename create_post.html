@@ -1,0 +1,518 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Create Post Studio - Kerala Leaders Club</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Manjari:wght@400;700&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            malayalam: ['"Manjari"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            primary: "#00685f",
+            "primary-container": "#008378",
+            "on-primary": "#ffffff",
+            "teal-dark": "#183A38",
+            "teal-surface": "#F0FDFA",
+            "teal-border": "#CCFBF1",
+            surface: "#faf8ff",
+            "surface-bg": "#F8FAFC",
+            "surface-card": "#FFFFFF",
+            "slate-muted": "#64748B",
+            "slate-light": "#94A3B8",
+            brand: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              500: '#06b6d4',
+              600: '#0891b2',
+              700: '#00685f',
+              800: '#155e75',
+              900: '#164e63',
+            }
+          },
+          boxShadow: {
+            'subtle': '0 2px 10px rgba(0,0,0,0.03), 0 1px 3px rgba(0,0,0,0.02)',
+            'card': '0 4px 18px -2px rgba(14, 116, 144, 0.06), 0 2px 6px -1px rgba(0,0,0,0.02)',
+            'floating': '0 10px 25px -5px rgba(0, 104, 95, 0.35)',
+            'sheet': '0 -10px 30px rgba(0,0,0,0.15)'
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    body {
+      -webkit-tap-highlight-color: transparent;
+      background-color: #f1f8f7;
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-800 antialiased min-h-screen selection:bg-teal-100 selection:text-teal-900">
+<!-- Mobile Constraint Container -->
+<div class="w-full mx-auto min-h-screen bg-[#f3f9f8] relative flex flex-col pb-72">
+<!-- BEGIN: Top Studio Header -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md px-4 py-2.5 transition-all" data-purpose="studio-top-header"><div class="flex items-center justify-between gap-2">
+  <div class="flex items-center gap-3">
+    <button type="button" onclick="location.href='screen_4.html'" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition active:scale-95 shadow-sm" title="Cancel">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+    <div class="flex items-center gap-2">
+      
+      <h1 class="text-sm font-bold text-slate-900 tracking-tight">Create Post</h1>
+    </div>
+  </div>
+  <div class="flex items-center gap-1.5">
+    <button type="button" id="publish-btn" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 hover:from-teal-800 hover:to-emerald-700 active:scale-95 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5"><span class="">Publish Post</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></button>
+  </div>
+</div></header>
+<!-- END: Top Studio Header -->
+<!-- BEGIN: Active Identity Bar (tap to change club / designation) -->
+<button type="button" id="postas-btn" class="w-full bg-white px-4 py-2.5 flex items-center gap-2.5 text-left">
+<img alt="Hrishikeshk Rajan" class="w-10 h-10 rounded-full object-cover flex-shrink-0" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&h=160&fit=crop&crop=faces">
+<span class="min-w-0 flex-1">
+<span class="block text-xs font-bold text-slate-900 truncate">Hrishikeshk Rajan</span>
+<span class="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5 min-w-0">
+<span id="postas-role" class="truncate">CEO@Apple</span>
+<span class="text-slate-300">•</span>
+<span id="postas-club" class="text-teal-700 font-medium truncate">Founders Circle</span>
+<svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+</span>
+</span>
+</button>
+<!-- END: Active Identity Bar -->
+<!-- MAIN STUDIO BODY -->
+<main class="flex-1 space-y-2.5 pt-2">
+<!-- BEGIN: Rich Editor Box -->
+<section class="bg-transparent px-4 relative pt-2.5 pb-2.5">
+<textarea class="w-full border-0 focus:ring-0 p-0 text-slate-800 placeholder-slate-400 text-sm leading-relaxed resize-none bg-transparent" placeholder="Share an announcement, corporate update, product launch, or requirement..." rows="8">Excited to announce that WUDI Datatech is deploying our Next-Gen Edge Telemetry Controller across 12 manufacturing facilities in Kochi and Malabar! 
+
+Engineered locally with 100% automated SCADA telemetry and solar-grade resilience. Kerala enterprise members can schedule a private live demo at our Kozhikode R&amp;D center this week.</textarea>
+<!-- Attached product / service (optional) -->
+<div id="product-card" class="hidden mt-3 p-2.5 rounded-xl bg-white border border-slate-200 flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-lg bg-teal-700 text-white flex items-center justify-center text-sm flex-shrink-0">🛍</div>
+<div class="min-w-0 flex-1">
+<p id="product-name" class="text-xs font-bold text-slate-900 truncate"></p>
+<p id="product-meta" class="text-[10px] text-slate-500 truncate"></p>
+</div>
+<button type="button" id="product-remove" aria-label="Remove product" class="w-7 h-7 rounded-full hover:bg-slate-100 text-slate-400 flex items-center justify-center text-xs font-bold">✕</button>
+</div>
+<!-- Formatting Tools & Word Counter -->
+<div hidden style="display:none" class="flex items-center justify-between pt-2.5 border-t border-slate-100 text-xs text-slate-400">
+<div class="flex items-center gap-1 text-slate-600">
+<button class="p-1 rounded hover:bg-slate-100 font-bold px-1.5 text-xs text-slate-700">B</button>
+<button class="p-1 rounded hover:bg-slate-100 italic px-1.5 text-xs text-slate-700">I</button>
+<button class="p-1 rounded hover:bg-slate-100 px-1 text-slate-700">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+</button>
+<button class="p-1 rounded hover:bg-slate-100 px-1 text-slate-700">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="8" x2="21" y1="6" y2="6"></line><line x1="8" x2="21" y1="12" y2="12"></line><line x1="8" x2="21" y1="18" y2="18"></line><line x1="3" x2="3.01" y1="6" y2="6"></line><line x1="3" x2="3.01" y1="12" y2="12"></line><line x1="3" x2="3.01" y1="18" y2="18"></line></svg>
+</button>
+<!-- <button type="button" onclick="document.getElementById('noaCopilotDrawer').classList.toggle('hidden')" class="ml-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-teal-50 to-emerald-50 hover:from-teal-100 hover:to-teal-50 text-teal-800 text-xs font-bold border border-teal-300/80 flex items-center gap-1.5 transition active:scale-95 shadow-sm group" title="Toggle Noa AI Co-Pilot"><svg class="w-3.5 h-3.5 text-teal-600 group-hover:text-teal-700 transition flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L13.7 7.7C14.1 9 15 9.9 16.3 10.3L22 12L16.3 13.7C15 14.1 14.1 15 13.7 16.3L12 22L10.3 16.3C9.9 15 9 14.1 7.7 13.7L2 12L7.7 10.3C9 9.9 9.9 9 10.3 7.7L12 2Z"></path><circle cx="19" cy="5" r="2"></circle><circle cx="5" cy="19" r="1.5"></circle></svg><span class="font-bold tracking-tight text-teal-900">Noa AI</span><span class="text-[9px] px-1 py-0.2 rounded-full bg-teal-200/60 text-teal-800 font-bold leading-none uppercase">NEW Feature</span></button> --></div>
+<div class="flex items-center gap-2 text-[11px] font-medium text-slate-400">
+
+
+<span class="text-teal-700 font-semibold">52 / 200 words</span>
+</div>
+</div>
+<!-- AI Co-Pilot Floating Drawer -->
+<div hidden style="display:none" class="p-3 rounded-2xl bg-gradient-to-r from-teal-50/90 via-emerald-50/70 to-teal-50/90 border border-teal-200 shadow-sm mt-2.5" data-purpose="noa-copilot-drawer" id="noaCopilotDrawer">
+<div class="flex items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-slate-900 border border-teal-300/40 flex items-center justify-center shadow-sm">
+<div class="w-4 h-4 rounded-full bg-[#0a2322] flex items-center justify-center gap-0.5">
+<span class="w-1 h-1 bg-teal-300 rounded-full"></span>
+<span class="w-1 h-1 bg-teal-300 rounded-full"></span>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-bold text-slate-900 leading-none">Noa AI Co-Pilot</span>
+
+</div>
+</div>
+<span class="text-[10px] text-teal-800 font-semibold">✨ Smart Assist</span>
+</div>
+
+<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+<button class="px-2.5 py-1 rounded-full bg-white hover:bg-teal-100/70 border border-teal-300/60 text-slate-800 text-[11px] font-semibold flex items-center gap-1 flex-shrink-0 shadow-sm transition active:scale-95" type="button">
+<span class="">🚀</span> Draft Launch Post
+            </button>
+<button class="px-2.5 py-1 rounded-full bg-white hover:bg-teal-100/70 border border-teal-300/60 text-slate-800 text-[11px] font-semibold flex items-center gap-1 flex-shrink-0 shadow-sm transition active:scale-95" type="button">
+<span class="">🌐</span> Translate to Malayalam
+            </button>
+<button class="px-2.5 py-1 rounded-full bg-white hover:bg-teal-100/70 border border-teal-300/60 text-slate-800 text-[11px] font-semibold flex items-center gap-1 flex-shrink-0 shadow-sm transition active:scale-95" type="button">
+<span class="">⚡</span> Summarize
+            </button>
+</div>
+</div>
+</section>
+<!-- END: Rich Editor Box -->
+<!-- BEGIN: Media Management & Reorder Carousel -->
+<section class="fixed bottom-5 left-0 right-0 z-30 bg-white py-2.5" data-purpose="media-reorder-section"><div class="mb-2.5 pb-2.5 border-b border-slate-100">
+<div class="flex items-center justify-between mb-2 px-4">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-3.5 bg-teal-600 rounded-full"></span>
+<h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">Product / Service</h2>
+<span class="text-[11px] text-slate-400">optional</span>
+</div>
+<span id="product-row-hint" class="text-[11px] font-medium text-slate-400"></span>
+</div>
+<div id="product-row" class="flex gap-2 overflow-x-auto no-scrollbar px-4 select-none"></div>
+</div><div class="flex items-center justify-between mb-2.5 px-4">
+  <div class="flex items-center gap-1.5">
+    <span class="w-1.5 h-3.5 bg-teal-600 rounded-full"></span>
+    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">Media (5/10)</h2>
+  </div>
+  <div class="flex items-center gap-1 text-[11px] font-medium text-slate-400">
+    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16"></path></svg>
+    <span class="">Drag to reorder</span>
+  </div>
+</div>
+
+<!-- 4-column Grid for Media Thumbnails -->
+<div class="flex gap-2 overflow-x-auto no-scrollbar px-4 pb-2 select-none">
+  <!-- Item 1 (Cover) -->
+  <div class="relative aspect-square w-20 shrink-0 rounded-xl overflow-hidden border border-teal-200/80 shadow-sm bg-slate-900 group cursor-pointer">
+    <img alt="Industrial robotics telemetry" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhvN2q4SU4N-UyTfIHGZR-TrfUdyo_aJb9_HLVeFtCBUdVp_ecaI8F9Ra3Fa7EyKbAQGRnf6og9btSTIWrtmbBm78pN0P0nZXpBiQ4F22j_313OeC0ziy-IOR2N81b6dKCPXWWGf2nwtjnqBFLuQcl-ufGPaOWTSdBwAKj6Uti_F1fBj5otr5zvnVnUEq2iKaTnQzuxwyaq5vZO_KIW8xCvsUBGPOC_L8m-LIfd9VB7MgBVEbFrH4C">
+    <div class="absolute top-1 left-1 flex items-center gap-0.5">
+      <span class="w-4 h-4 rounded-full bg-slate-950/80 backdrop-blur-sm text-white text-[9px] font-bold flex items-center justify-center border border-white/20">1</span>
+      <span class="text-[8px] px-1 py-0.2 rounded bg-teal-700/90 text-white font-bold uppercase leading-none shadow-sm">Cover</span>
+    </div>
+    <button type="button" class="absolute top-1 right-1 w-4 h-4 rounded-full bg-red-600/90 hover:bg-red-700 text-white text-[9px] flex items-center justify-center shadow" title="Remove Media">✕</button>
+  </div>
+
+  <!-- Item 2 -->
+  <div class="relative aspect-square w-20 shrink-0 rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900 group cursor-pointer">
+    <img alt="Factory SCADA screen" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1WpQckFFkmnOnhdRQYNvbln7obCUz8gaUHOfRjx6kwTx-L49tQCc8k7Ql5tL3cx2cHLXf_r_7juw9t5yniMq_1u4XhdRfom7HIGSKZr1tnx1agEt4ZaUWi82vEXxyMxvn-QOTm3ZubE9yDOR5YQXnUNyoCZyp8UbuaF2e3IRsAFYyZ9WAALGqiJ1mTmD5mFoT90n-uE3fwVwIsKPeFumpLAXUP1aEScpandRil4m2ZBlxgoeMo">
+    <span class="absolute top-1 left-1 w-4 h-4 rounded-full bg-slate-950/80 backdrop-blur-sm text-white text-[9px] font-bold flex items-center justify-center border border-white/20">2</span>
+    <button type="button" class="absolute top-1 right-1 w-4 h-4 rounded-full bg-red-600/90 hover:bg-red-700 text-white text-[9px] flex items-center justify-center shadow" title="Remove Media">✕</button>
+  </div>
+
+  <!-- Item 3 -->
+  <div class="relative aspect-square w-20 shrink-0 rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900 group cursor-pointer">
+    <img alt="Rooftop solar telemetry" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2kj7TUr9lSEqTxtUqtXvZa5Sbz1nt9fR_n7BEm-Rd6_0_QhvOEgpJdf4soUfCgoOwTDdxmrYdq085qaTa6hJPWI2_zrXYBhvEQlucIW5zon3lM2OctlciBK2rZq-6XE84A0caU0wKa6BnbiltvBSiN6vS3x6rg0BERvN76h99ow5RmCyeiy6szS2kJfZr1YfBQEjxSmZ7YVw7fbzvULfN7GvbHiDY6E4ynnSkWzoPiJ4vlF74q0j9">
+    <span class="absolute top-1 left-1 w-4 h-4 rounded-full bg-slate-950/80 backdrop-blur-sm text-white text-[9px] font-bold flex items-center justify-center border border-white/20">3</span>
+    <button type="button" class="absolute top-1 right-1 w-4 h-4 rounded-full bg-red-600/90 hover:bg-red-700 text-white text-[9px] flex items-center justify-center shadow" title="Remove Media">✕</button>
+  </div>
+
+  <!-- Item 4 (Video item) -->
+  <div class="relative aspect-square w-20 shrink-0 rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900 group cursor-pointer">
+    <img alt="Industrial operations video preview" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1VsXgpP0RmUs1s-avV5K-a4zpZ4fQzum7I63eT2_5tt4PnmMYqJC5bc8wisovERemOJ9szLShV6Lf6N1W5APUatTpWXpIPJDDVYuQOUmtjRQq0YqHlRVJ9Z3JXViwOgU8qjTXOQUiFKsF3iqkFKClbuJnXBUMfhER-UO1I9NDkOepv3JddCbBF-RFWQSkpuMzs8K4Zjbc3ahZCxwuR2UY1qzPU7PRntQp01qB9nYa-L1d3r8vYR-q1RmQ">
+    <span class="absolute top-1 left-1 w-4 h-4 rounded-full bg-slate-950/80 backdrop-blur-sm text-white text-[9px] font-bold flex items-center justify-center border border-white/20">4</span>
+    <button type="button" class="absolute top-1 right-1 w-4 h-4 rounded-full bg-red-600/90 hover:bg-red-700 text-white text-[9px] flex items-center justify-center shadow" title="Remove Media">✕</button>
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+      <div class="w-5 h-5 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center text-white border border-white/20 shadow">
+        <svg class="w-2.5 h-2.5 fill-current ml-0.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Item 5 -->
+  <div class="relative aspect-square w-20 shrink-0 rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900 group cursor-pointer">
+    <img alt="Factory telemetry installation" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhvN2q4SU4N-UyTfIHGZR-TrfUdyo_aJb9_HLVeFtCBUdVp_ecaI8F9Ra3Fa7EyKbAQGRnf6og9btSTIWrtmbBm78pN0P0nZXpBiQ4F22j_313OeC0ziy-IOR2N81b6dKCPXWWGf2nwtjnqBFLuQcl-ufGPaOWTSdBwAKj6Uti_F1fBj5otr5zvnVnUEq2iKaTnQzuxwyaq5vZO_KIW8xCvsUBGPOC_L8m-LIfd9VB7MgBVEbFrH4C">
+    <span class="absolute top-1 left-1 w-4 h-4 rounded-full bg-slate-950/80 backdrop-blur-sm text-white text-[9px] font-bold flex items-center justify-center border border-white/20">5</span>
+    <button type="button" class="absolute top-1 right-1 w-4 h-4 rounded-full bg-red-600/90 hover:bg-red-700 text-white text-[9px] flex items-center justify-center shadow" title="Remove Media">✕</button>
+  </div>
+
+  <!-- Slot 6: Add Media Tile (4th column rhythm) -->
+  <div class="relative aspect-square w-20 shrink-0 rounded-xl border-2 border-dashed border-teal-300/80 bg-teal-50/50 hover:bg-teal-50 flex flex-col items-center justify-center p-1 text-center cursor-pointer transition active:scale-95 group shadow-sm"><div class="w-6 h-6 rounded-full bg-white text-teal-700 shadow-sm flex items-center justify-center mb-1 group-hover:bg-teal-700 group-hover:text-white transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></div><span class="text-[10px] font-bold text-slate-800 leading-none">Camera</span></div><div class="relative aspect-square w-20 shrink-0 rounded-xl border-2 border-dashed border-teal-300/80 bg-teal-50/50 hover:bg-teal-50 flex flex-col items-center justify-center p-1 text-center cursor-pointer transition active:scale-95 group shadow-sm"><div class="w-6 h-6 rounded-full bg-white text-teal-700 shadow-sm flex items-center justify-center mb-1 group-hover:bg-teal-700 group-hover:text-white transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg></div><span class="text-[10px] font-bold text-slate-800 leading-none">Gallery</span></div>
+</div>
+
+<!-- Preserved Media Action Buttons -->
+</section>
+<!-- END: Media Management & Reorder Carousel -->
+<!-- BEGIN: Post Enhancements Rail -->
+<div class="space-y-2.5" data-purpose="post-enhancements-rail"><section hidden style="display:none" class="bg-white border-y border-teal-100/70 shadow-subtle px-4 py-2.5"><div class="p-3 rounded-2xl bg-teal-50/60 border border-teal-200/70 flex items-start justify-between gap-3"><div class="min-w-0"><div class="flex items-center gap-1.5 mb-1"><span class="text-xs font-bold text-slate-900 leading-tight">Interactive Buttons</span><span class="px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold uppercase">HIGH LEADS</span></div><p class="text-[11px] text-slate-600 leading-snug">&nbsp;<strong class="text-teal-900">Enquire Now</strong> &amp; <strong class="text-teal-900">Details ↗</strong>&nbsp;buttons to collect leads</p></div><label class="relative inline-flex items-center cursor-pointer flex-shrink-0 mt-0.5"><input checked="" class="sr-only peer" type="checkbox"><div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-600"></div></label></div></section><section hidden style="display:none" class="bg-white border-y border-teal-100/70 shadow-subtle px-4 py-2.5"><div class="flex items-center justify-between mb-2.5"><div class="flex items-center gap-1.5"><span class="w-1.5 h-3.5 bg-teal-600 rounded-full"></span><h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1"><span class="text-teal-600 font-bold">#</span> Trending Tags</h3></div><span class="text-[11px] font-medium text-slate-400">Suggested</span></div><div class="flex flex-wrap gap-1.5"><button class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 text-[11px] font-semibold border border-teal-200 hover:bg-teal-100 transition active:scale-95 flex items-center gap-1" type="button"><span class="">#KeralaStartups</span><span class="text-teal-600 text-[10px]">✕</span></button><button class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 text-[11px] font-semibold border border-teal-200 hover:bg-teal-100 transition active:scale-95 flex items-center gap-1" type="button"><span class="">#Industry40</span><span class="text-teal-600 text-[10px]">✕</span></button><button class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 text-[11px] font-semibold border border-teal-200 hover:bg-teal-100 transition active:scale-95 flex items-center gap-1" type="button"><span class="">#MakeInKerala</span><span class="text-teal-600 text-[10px]">✕</span></button><button class="px-2.5 py-1 rounded-full bg-slate-50 text-slate-600 text-[11px] font-medium border border-slate-200 hover:bg-slate-100 transition active:scale-95" type="button">+ #B2BHardware</button><button class="px-2.5 py-1 rounded-full bg-slate-50 text-slate-600 text-[11px] font-medium border border-slate-200 hover:bg-slate-100 transition active:scale-95" type="button">+ #AutomationKerala</button><button class="px-2.5 py-1 rounded-full bg-teal-50/50 hover:bg-teal-100 border border-dashed border-teal-400 text-teal-800 text-[11px] font-semibold transition active:scale-95 flex items-center gap-1 shadow-sm" type="button"><span class="text-teal-600 font-bold text-xs">+</span> Add Tag</button></div></section></div>
+<!-- END: Post Enhancements Rail -->
+<!-- Preview Feed Card Notice -->
+<section class="px-4">
+
+</section>
+</main>
+<!-- BEGIN: Tree Navigator Modal / Sheet (Direction 3) -->
+<div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex flex-col justify-end hidden" id="treeModal">
+<!-- Backdrop click dismiss -->
+<div class="flex-1" onclick="document.getElementById('treeModal').classList.add('hidden')"></div>
+<!-- Bottom Sheet Modal Content -->
+<div class="bg-white rounded-t-3xl w-full w-full mx-auto max-h-[85vh] flex flex-col shadow-sheet border-t border-teal-200/50">
+<!-- Sheet Handle -->
+<div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mt-3 mb-1"></div>
+<!-- Header -->
+<div class="px-5 py-3 border-b border-slate-100 flex items-center justify-between">
+<div>
+<h3 class="text-sm font-bold text-slate-900">Select Business / Offering</h3>
+<p class="text-[11px] text-slate-500">Choose who do you want to post as</p>
+</div>
+<button class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 text-xs font-bold" onclick="document.getElementById('treeModal').classList.add('hidden')">
+            ✕
+          </button>
+</div>
+<!-- Tree List Container -->
+<div class="overflow-y-auto px-5 py-4 space-y-4 no-scrollbar">
+<!-- 1. Personal Profile -->
+
+<!-- 2. WUDI Datatech Pvt Ltd (Tree Node) -->
+<div class="rounded-2xl border-2 border-teal-600 bg-teal-50/20 p-3 relative shadow-sm">
+<div class="flex items-center justify-between gap-2 pb-2.5 border-b border-teal-100">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-xl bg-slate-900 border border-teal-300/40 p-0.5 flex items-center justify-center text-white shadow-sm font-bold text-xs">
+                  WD
+                </div>
+<div>
+<div class="flex items-center gap-1.5">
+<h4 class="text-xs font-bold text-slate-900">WUDI Datatech Pvt Ltd</h4>
+<svg class="w-3.5 h-3.5 text-teal-600" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" fill-rule="evenodd"></path></svg>
+</div>
+<span class="text-[10px] text-teal-700 font-semibold">Active Selected Entity</span>
+</div>
+</div>
+<span class="text-[9px] px-2 py-0.5 rounded-full bg-teal-700 text-white font-bold">CURRENT</span>
+</div>
+<!-- Children Sub-Tree Branch -->
+<div class="mt-2.5 pl-3 border-l-2 border-teal-200 ml-3 space-y-2 text-xs">
+<!-- Child Item: Enterprise Cloud & Edge Controller (Product) -->
+<div class="flex items-center justify-between py-1.5 px-2 rounded-xl bg-teal-100/70 border border-teal-300">
+<div class="flex items-center gap-2">
+<span class="text-sm">📦</span>
+<div>
+<p class="text-xs font-bold text-slate-900 leading-tight">Enterprise Cloud &amp; Edge Controller</p>
+<span class="text-[10px] text-teal-800 font-semibold">Product • Hardware &amp; IoT</span>
+</div>
+</div>
+<span class="text-teal-700 text-xs font-bold">✓ Active</span>
+</div>
+<!-- Child Item: SCADA Telemetry & IoT Consulting (Service) -->
+<div class="flex items-center justify-between py-1.5 px-2 rounded-xl hover:bg-white transition cursor-pointer border border-transparent hover:border-teal-200">
+<div class="flex items-center gap-2">
+<span class="text-sm">⚙️</span>
+<div>
+<p class="text-xs font-semibold text-slate-800 leading-tight">SCADA Telemetry &amp; IoT Consulting</p>
+<span class="text-[10px] text-slate-500 font-medium">B2B Enterprise Service</span>
+</div>
+</div>
+<button class="text-[11px] font-bold text-teal-700 hover:underline">Select</button>
+</div>
+<!-- Child Item: Add New Product / Service -->
+<div class="flex items-center gap-1.5 py-1 px-2 text-teal-700 font-semibold cursor-pointer hover:bg-teal-50 rounded-lg transition text-[11px]">
+<span class="w-4 h-4 rounded-full bg-slate-100 border border-slate-200 text-slate-500 flex items-center justify-center font-bold text-xs leading-none select-none text-center">+</span>
+<span class="">Add new Product or Service</span>
+</div>
+</div>
+</div>
+<!-- 3. Malabar Natural Spices Ltd (Tree Node) -->
+<div class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-800 font-bold text-xs">
+                  🌿
+                </div>
+<div>
+<div class="flex items-center gap-1">
+<h4 class="text-xs font-bold text-slate-900">Malabar Natural Spices Ltd</h4>
+<span class="text-[9px] px-1 py-0.2 rounded bg-amber-100 text-amber-800 font-bold uppercase">GOLD</span>
+</div>
+<p class="text-[11px] text-slate-500">Agri-Business &amp; Spices Export</p>
+</div>
+</div>
+<button class="px-2.5 py-1 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 text-slate-700 text-xs font-semibold hover:border-teal-400 hover:text-teal-700 transition">
+                Switch
+              </button>
+</div>
+<!-- Children Sub-Tree Branch -->
+<div class="mt-2 pl-3 border-l-2 border-slate-200 ml-3 space-y-1.5 text-xs">
+<div class="flex items-center gap-1.5 py-1 px-2 text-teal-700 font-semibold cursor-pointer hover:bg-slate-50 rounded-lg transition text-[11px]">
+<span class="w-4 h-4 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs">+</span>
+<span class="">Add new Product or Service</span>
+</div>
+</div>
+</div>
+<!-- 4. Register New Business Entity Button -->
+<button class="w-full py-2.5 px-4 rounded-2xl border border-dashed border-teal-400 bg-teal-50/50 hover:bg-teal-50 text-teal-800 text-xs font-bold flex items-center justify-center gap-2 transition active:scale-95 shadow-sm" type="button">
+<span class="text-base">➕</span>
+<span class="">Add&nbsp; New Business</span>
+</button>
+</div>
+<!-- Footer Dismiss -->
+<div class="p-4 border-t border-slate-100 bg-slate-50/50">
+<button class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs transition shadow-sm active:scale-95" onclick="document.getElementById('treeModal').classList.add('hidden')" type="button">Confirm &amp; Continue</button>
+</div>
+<!-- Post Preview section (commented out)
+<div id="postPreviewModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex flex-col justify-end w-full mx-auto"><div class="flex-1" onclick="document.getElementById('postPreviewModal').classList.add('hidden')"></div><div class="bg-white rounded-t-3xl w-full max-h-[90vh] flex flex-col shadow-sheet border-t border-teal-200/50 overflow-hidden"><div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mt-3 mb-1.5"></div><div class="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50"><div><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><h3 class="text-xs font-bold text-slate-900">Post Preview (In-Feed Simulation)</h3></div><p class="text-[10px] text-teal-800 font-medium">Simulated Kerala Leaders Club Feed</p></div><button type="button" onclick="document.getElementById('postPreviewModal').classList.add('hidden')" class="w-7 h-7 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-700 flex items-center justify-center text-xs font-bold transition">✕</button></div><div class="overflow-y-auto px-4 py-3.5 space-y-3.5 no-scrollbar"><div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-3"><div class="flex items-start justify-between gap-2.5"><div class="flex items-center gap-2.5 min-w-0"><div class="relative flex-shrink-0"><img src="https://lh3.googleusercontent.com/aida/AEtjO1WTWs-crRWpxlttdz7rR3kCXN7ct4CN4oAYyLSAJt-tJnVVXkMPuS8XG8OzRNu4Ernn04632tkW21ioKC0nBFT-YKAr7j96KpzVxlGmuf8K6Y7vYjeipmnUMRSIyZFPlUkCwDhMpceCDJBvqoHdycMAUmCMRFWshYslonQ-9s4s3r4n-fa6EBlGBQ85_RlZqmRGz_CN5Px63wr5Wew4lqksoky5aJ_cYednm4Z3_SryZGTfnyUIc8bH_A" alt="Arjun Hari" class="w-11 h-11 rounded-full object-cover border-2 border-teal-600 shadow-sm"><span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"></span></div><div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-xs font-bold text-slate-900 truncate">Arjun Hari</span><svg class="w-3.5 h-3.5 text-teal-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" fill-rule="evenodd"></path></svg><span class="text-[9px] px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-bold uppercase leading-none">GOLD</span><span class="text-[9px] px-1.5 py-0.2 rounded bg-teal-100/70 text-teal-800 font-semibold leading-none">Expert</span></div><p class="text-[10px] text-slate-500 truncate">Founder &amp; Lead Architect • Industrial IoT</p><p class="text-[10px] text-teal-700 font-medium truncate flex items-center gap-1"><span class="">WUDI Datatech</span><span class="">•</span><span class="text-slate-400">Just now</span><span class="">•</span><span class="text-slate-400">🌐 Public</span></p></div></div><button type="button" class="text-slate-400 hover:text-slate-600 p-1"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button></div><div class="text-xs text-slate-800 leading-relaxed space-y-1.5"><p class="">Excited to announce that WUDI Datatech is deploying our Next-Gen Edge Telemetry Controller across 12 manufacturing facilities in Kochi and Palakkad!</p><p class="">Engineered locally with 100% automated SCADA telemetry and enterprise-grade resilience.</p></div><div class="flex flex-wrap gap-1 text-[11px] font-semibold text-teal-700"><span class="">#IndustrialIoT</span><span class="">#AutomationKerala</span><span class="">#MakeInKerala</span><span class="">#KeralaStartups</span></div><div class="grid grid-cols-2 gap-1.5 rounded-xl overflow-hidden"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhvN2q4SU4N-UyTfIHGZR-TrfUdyo_aJb9_HLVeFtCBUdVp_ecaI8F9Ra3Fa7EyKbAQGRnf6og9btSTIWrtmbBm78pN0P0nZXpBiQ4F22j_313OeC0ziy-IOR2N81b6dKCPXWWGf2nwtjnqBFLuQcl-ufGPaOWTSdBwAKj6Uti_F1fBj5otr5zvnVnUEq2iKaTnQzuxwyaq5vZO_KIW8xCvsUBGPOC_L8m-LIfd9VB7MgBVEbFrH4C" alt="Edge Telemetry" class="w-full h-32 object-cover rounded-lg"><img src="https://lh3.googleusercontent.com/aida/AEtjO1WpQckFFkmnOnhdRQYNvbln7obCUz8gaUHOfRjx6kwTx-L49tQCc8k7Ql5tL3cx2cHLXf_r_7juw9t5yniMq_1u4XhdRfom7HIGSKZr1tnx1agEt4ZaUWi82vEXxyMxvn-QOTm3ZubE9yDOR5YQXnUNyoCZyp8UbuaF2e3IRsAFYyZ9WAALGqiJ1mTmD5mFoT90n-uE3fwVwIsKPeFumpLAXUP1aEScpandRil4m2ZBlxgoeMo" alt="SCADA system" class="w-full h-32 object-cover rounded-lg"></div><div class="p-2.5 rounded-xl bg-teal-50/70 border border-teal-200/80 flex items-center justify-between gap-2.5"><div class="flex items-center gap-2 min-w-0"><div class="w-8 h-8 rounded-lg bg-teal-700 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">⚡</div><div class="min-w-0"><p class="text-xs font-bold text-slate-900 truncate">Industrial IoT Gateway (Edge 4.0)</p><p class="text-[10px] text-teal-800 truncate">WUDI Datatech • Ready for deployments</p></div></div><button type="button" class="px-2.5 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-bold shadow-sm transition active:scale-95 flex-shrink-0 flex items-center gap-1"><span class="">⚡</span><span class="">Enquire</span></button></div><div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-medium"><span class="flex items-center gap-1 hover:text-teal-700 cursor-pointer">👍 48 Likes</span><span class="flex items-center gap-1 hover:text-teal-700 cursor-pointer">💬 12 Comments</span><span class="flex items-center gap-1 hover:text-teal-700 cursor-pointer">🔁 8 Reposts</span><span class="flex items-center gap-1 hover:text-teal-700 cursor-pointer">↗ Share</span></div></div></div><div class="p-3.5 border-t border-slate-100 bg-slate-50/60 flex items-center gap-2.5"><button type="button" onclick="document.getElementById('postPreviewModal').classList.add('hidden')" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-white text-slate-700 text-xs font-bold transition active:scale-95">Back to Edit</button><button type="button" onclick="document.getElementById('postPreviewModal').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 hover:from-teal-800 hover:to-emerald-700 text-white font-bold text-xs shadow-md transition active:scale-95 flex items-center justify-center gap-1.5"><span class="">Publish Now</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></button></div></div></div></div>
+-->
+</div>
+<!-- END: Tree Navigator Modal / Sheet -->
+<div hidden style="display:none" class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-teal-100/70 shadow-sheet px-4 pt-3 pb-6 w-full mx-auto"><div class="flex items-center gap-2 justify-between"><button type="button" class="px-3 py-2.5 rounded-xl border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50 text-xs font-semibold transition active:scale-95">Cancel</button><button type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 hover:from-teal-800 hover:to-emerald-700 active:scale-95 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-1.5 w-1/2"><span class="">Publish Post</span><svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></button></div><div id="postPreviewModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex flex-col justify-end w-full mx-auto justify-between"><div class="flex-1" onclick="document.getElementById('postPreviewModal').classList.add('hidden')"></div><div class="bg-white rounded-t-3xl w-full max-h-[90vh] flex flex-col shadow-sheet border-t border-teal-200/50 overflow-hidden"><div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mt-3 mb-1.5"></div><div class="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50"><div><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><h3 class="text-xs font-bold text-slate-900">Post Preview (In-Feed Simulation)</h3></div><p class="text-[10px] text-teal-800 font-medium">Simulated Kerala Leaders Club Feed</p></div><button type="button" onclick="document.getElementById('postPreviewModal').classList.add('hidden')" class="w-7 h-7 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-700 flex items-center justify-center text-xs font-bold transition">✕</button></div><div class="overflow-y-auto px-4 py-3.5 space-y-3.5 no-scrollbar"><div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-3"><div class="flex items-start justify-between gap-2.5"><div class="flex items-center gap-2.5 min-w-0"><div class="relative flex-shrink-0"><img src="https://lh3.googleusercontent.com/aida/AEtjO1WTWs-crRWpxlttdz7rR3kCXN7ct4CN4oAYyLSAJt-tJnVVXkMPuS8XG8OzRNu4Ernn04632tkW21ioKC0nBFT-YKAr7j96KpzVxlGmuf8K6Y7vYjeipmnUMRSIyZFPlUkCwDhMpceCDJBvqoHdycMAUmCMRFWshYslonQ-9s4s3r4n-fa6EBlGBQ85_RlZqmRGz_CN5Px63wr5Wew4lqksoky5aJ_cYednm4Z3_SryZGTfnyUIc8bH_A" alt="Arjun Hari" class="w-11 h-11 rounded-full object-cover border-2 border-teal-600 shadow-sm"><span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"></span></div><div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-xs font-bold text-slate-900 truncate">Arjun Hari</span><svg class="w-3.5 h-3.5 text-teal-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" fill-rule="evenodd"></path></svg><span class="text-[9px] px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-bold uppercase leading-none">GOLD</span><span class="text-[9px] px-1.5 py-0.2 rounded bg-teal-100/70 text-teal-800 font-semibold leading-none">Expert</span></div><p class="text-[10px] text-slate-500 truncate">Founder &amp; Lead Architect • Industrial IoT</p><p class="text-[10px] text-teal-700 font-medium truncate flex items-center gap-1"><span class="">WUDI Datatech</span><span class="">•</span><span class="text-slate-400">Just now</span><span class="">•</span><span class="text-slate-400">🌐 Public</span></p></div></div><button type="button" class="text-slate-400 hover:text-slate-600 p-1"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button></div><div class="text-xs text-slate-800 leading-relaxed space-y-1.5"><p class="">Excited to announce that WUDI Datatech is deploying our Next-Gen Edge Telemetry Controller across 12 manufacturing facilities in Kochi and Palakkad!</p><p class="">Engineered locally with 100% automated SCADA telemetry and enterprise-grade resilience.</p></div><div class="flex flex-wrap gap-1 text-[11px] font-semibold text-teal-700"><span class="">#IndustrialIoT</span><span class="">#AutomationKerala</span><span class="">#MakeInKerala</span><span class="">#KeralaStartups</span></div><div class="grid grid-cols-2 gap-1.5 rounded-xl overflow-hidden"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhvN2q4SU4N-UyTfIHGZR-TrfUdyo_aJb9_HLVeFtCBUdVp_ecaI8F9Ra3Fa7EyKbAQGRnf6og9btSTIWrtmbBm78pN0P0nZXpBiQ4F22j_313OeC0ziy-IOR2N81b6dKCPXWWGf2nwtjnqBFLuQcl-ufGPaOWTSdBwAKj6Uti_F1fBj5otr5zvnVnUEq2iKaTnQzuxwyaq5vZO_KIW8xCvsUBGPOC_L8m-LIfd9VB7MgBVEbFrH4C" alt="Edge Telemetry" class="w-full h-32 object-cover rounded-lg"><img src="https://lh3.googleusercontent.com/aida/AEtjO1WpQckFFkmnOnhdRQYNvbln7obCUz8gaUHOfRjx6kwTx-L49tQCc8k7Ql5tL3cx2cHLXf_r_7juw9t5yniMq_1u4XhdRfom7HIGSKZr1tnx1agEt4ZaUWi82vEXxyMxvn-QOTm3ZubE9yDOR5YQXnUNyoCZyp8UbuaF2e3IRsAFYyZ9WAALGqiJ1mTmD5mFoT90n-uE3fwVwIsKPeFumpLAXUP1aEScpandRil4m2ZBlxgoeMo" alt="SCADA system" class="w-full h-32 object-cover rounded-lg"></div><div class="p-2.5 rounded-xl bg-teal-50/70 border border-teal-200/80 flex items-center justify-between gap-2.5"><div class="flex items-center gap-2 min-w-0"><div class="w-8 h-8 rounded-lg bg-teal-700 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">⚡</div><div class="min-w-0"><p class="text-xs font-bold text-slate-900 truncate">Industrial IoT Gateway (Edge 4.0)</p><p class="text-[10px] text-teal-800 truncate">WUDI Datatech • Ready for deployments</p></div></div><button type="button" class="px-2.5 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-bold shadow-sm transition active:scale-95 flex-shrink-0 flex items-center gap-1"><span class="">⚡</span><span class="">Enquire</span></button></div><div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-medium"><span class="flex items-center gap-1 hover:text-teal-700 cursor-pointer">👍 48 Likes</span><span class="flex items-center gap-1 hover:text-teal-700 cursor-pointer">💬 12 Comments</span><span class="flex items-center gap-1 hover:text-teal-700 cursor-pointer">🔁 8 Reposts</span><span class="flex items-center gap-1 hover:text-teal-700 cursor-pointer">↗ Share</span></div></div></div><div class="p-3.5 border-t border-slate-100 bg-slate-50/60 flex items-center gap-2.5"><button type="button" onclick="document.getElementById('postPreviewModal').classList.add('hidden')" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-white text-slate-700 text-xs font-bold transition active:scale-95">Back to Edit</button><button type="button" onclick="document.getElementById('postPreviewModal').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 hover:from-teal-800 hover:to-emerald-700 text-white font-bold text-xs shadow-md transition active:scale-95 flex items-center justify-center gap-1.5"><span class="">Publish Now</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></button></div></div></div></div><div id="postPreviewModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex flex-col justify-end w-full mx-auto"><div class="flex-1" onclick="document.getElementById('postPreviewModal').classList.add('hidden')"></div><div class="bg-white rounded-t-3xl w-full max-h-[90vh] flex flex-col shadow-sheet border-t border-teal-200/50 overflow-hidden"><div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mt-3 mb-1.5"></div><div class="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50"><div><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><h3 class="text-xs font-bold text-slate-900">Post Preview (In-Feed Simulation)</h3></div><p class="text-[10px] text-teal-800 font-medium">Simulated Kerala Leaders Club Feed</p></div><button type="button" onclick="document.getElementById('postPreviewModal').classList.add('hidden')" class="w-7 h-7 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-700 flex items-center justify-center text-xs font-bold transition">✕</button></div><div class="overflow-y-auto px-4 py-3.5 space-y-3.5 no-scrollbar"><div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-3"><div class="flex items-start justify-between gap-2.5"><div class="flex items-center gap-2.5 min-w-0"><div class="relative flex-shrink-0"><img src="https://lh3.googleusercontent.com/aida/AEtjO1WTWs-crRWpxlttdz7rR3kCXN7ct4CN4oAYyLSAJt-tJnVVXkMPuS8XG8OzRNu4Ernn04632tkW21ioKC0nBFT-YKAr7j96KpzVxlGmuf8K6Y7vYjeipmnUMRSIyZFPlUkCwDhMpceCDJBvqoHdycMAUmCMRFWshYslonQ-9s4s3r4n-fa6EBlGBQ85_RlZqmRGz_CN5Px63wr5Wew4lqksoky5aJ_cYednm4Z3_SryZGTfnyUIc8bH_A" alt="Arjun Hari" class="w-11 h-11 rounded-full object-cover border-2 border-teal-600 shadow-sm"><span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"></span></div><div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-xs font-bold text-slate-900 truncate">Arjun Hari</span><svg class="w-3.5 h-3.5 text-teal-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" fill-rule="evenodd"></path></svg><span class="text-[9px] px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-bold uppercase leading-none">GOLD</span><span class="text-[9px] px-1.5 py-0.2 rounded bg-teal-100/70 text-teal-800 font-semibold leading-none">Expert</span></div><p class="text-[10px] text-slate-500 truncate">Founder &amp; Lead Architect • Industrial IoT</p><p class="text-[10px] text-teal-700 font-medium truncate flex items-center gap-1"><span class="">WUDI Datatech</span><span class="">•</span><span class="text-slate-400">Just now</span><span class="">•</span><span class="text-slate-400">🌐 Public</span></p></div></div><button type="button" class="text-slate-400 hover:text-slate-600 p-1"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button></div><div class="text-xs text-slate-800 leading-relaxed space-y-1.5"><p class="">Excited to announce that WUDI Datatech is deploying our Next-Gen Edge Telemetry Controller across 12 manufacturing facilities in Kochi and Palakkad!</p><p class="">Engineered locally with 100% automated SCADA telemetry and enterprise-grade resilience.</p></div><div class="flex flex-wrap gap-1 text-[11px] font-semibold text-teal-700"><span class="">#IndustrialIoT</span><span class="">#AutomationKerala</span><span class="">#MakeInKerala</span><span class="">#KeralaStartups</span></div><div class="grid grid-cols-2 gap-1.5 rounded-xl overflow-hidden"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhvN2q4SU4N-UyTfIHGZR-TrfUdyo_aJb9_HLVeFtCBUdVp_ecaI8F9Ra3Fa7EyKbAQGRnf6og9btSTIWrtmbBm78pN0P0nZXpBiQ4F22j_313OeC0ziy-IOR2N81b6dKCPXWWGf2nwtjnqBFLuQcl-ufGPaOWTSdBwAKj6Uti_F1fBj5otr5zvnVnUEq2iKaTnQzuxwyaq5vZO_KIW8xCvsUBGPOC_L8m-LIfd9VB7MgBVEbFrH4C" alt="Edge Telemetry" class="w-full h-32 object-cover rounded-lg"><img src="https://lh3.googleusercontent.com/aida/AEtjO1WpQckFFkmnOnhdRQYNvbln7obCUz8gaUHOfRjx6kwTx-L49tQCc8k7Ql5tL3cx2cHLXf_r_7juw9t5yniMq_1u4XhdRfom7HIGSKZr1tnx1agEt4ZaUWi82vEXxyMxvn-QOTm3ZubE9yDOR5YQXnUNyoCZyp8UbuaF2e3IRsAFYyZ9WAALGqiJ1mTmD5mFoT90n-uE3fwVwIsKPeFumpLAXUP1aEScpandRil4m2ZBlxgoeMo" alt="SCADA system" class="w-full h-32 object-cover rounded-lg"></div><div class="p-2.5 rounded-xl bg-teal-50/70 border border-teal-200/80 flex items-center justify-between gap-2.5"><div class="flex items-center gap-2 min-w-0"><div class="w-8 h-8 rounded-lg bg-teal-700 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">⚡</div><div class="min-w-0"><p class="text-xs font-bold text-slate-900 truncate">Industrial IoT Gateway (Edge 4.0)</p><p class="text-[10px] text-teal-800 truncate">WUDI Datatech • Ready for deployments</p></div></div><button type="button" class="px-2.5 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-bold shadow-sm transition active:scale-95 flex-shrink-0 flex items-center gap-1"><span class="">⚡</span><span class="">Enquire</span></button></div><div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-medium"><span class="flex items-center gap-1 hover:text-teal-700 cursor-pointer">👍 48 Likes</span><span class="flex items-center gap-1 hover:text-teal-700 cursor-pointer">💬 12 Comments</span><span class="flex items-center gap-1 hover:text-teal-700 cursor-pointer">🔁 8 Reposts</span><span class="flex items-center gap-1 hover:text-teal-700 cursor-pointer">↗ Share</span></div></div></div><div class="p-3.5 border-t border-slate-100 bg-slate-50/60 flex items-center gap-2.5"><button type="button" onclick="document.getElementById('postPreviewModal').classList.add('hidden')" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-white text-slate-700 text-xs font-bold transition active:scale-95">Back to Edit</button><button type="button" onclick="document.getElementById('postPreviewModal').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 hover:from-teal-800 hover:to-emerald-700 text-white font-bold text-xs shadow-md transition active:scale-95 flex items-center justify-center gap-1.5"><span class="">Publish Now</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></button></div></div></div></div>
+
+
+<!-- Publish sheet: regular post or business post -->
+<div id="publish-sheet" class="fixed inset-0 z-50 bg-black/60 flex flex-col justify-end hidden" role="dialog" aria-modal="true" aria-labelledby="publish-title">
+<div class="flex-1" data-close></div>
+<div class="bg-white rounded-t-3xl w-full max-h-[85vh] flex flex-col">
+<div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mt-3 mb-1"></div>
+<div class="px-5 py-3 flex items-start justify-between gap-3">
+<div><h3 id="publish-title" class="text-sm font-bold text-slate-900">How do you want to post?</h3><p id="publish-sub" class="text-[11px] text-slate-500"></p></div>
+<button type="button" data-close aria-label="Close" class="w-7 h-7 rounded-full bg-slate-100 text-slate-500 text-xs font-bold flex-shrink-0">✕</button>
+</div>
+<div class="overflow-y-auto px-5 pb-2 no-scrollbar flex flex-col gap-2.5">
+<label data-kind="regular" class="pub-opt p-3 rounded-2xl border-2 flex items-start gap-3 cursor-pointer">
+<input type="radio" name="pub-kind" value="regular" class="mt-0.5 text-teal-700 focus:ring-teal-600">
+<span class="min-w-0"><span class="block text-xs font-bold text-slate-900">Publish post</span><span class="block text-[11px] text-slate-500">A regular update for your club. No product attached.</span></span>
+</label>
+<label data-kind="business" class="pub-opt p-3 rounded-2xl border-2 flex items-start gap-3 cursor-pointer">
+<input type="radio" name="pub-kind" value="business" class="mt-0.5 text-teal-700 focus:ring-teal-600">
+<span class="min-w-0"><span class="block text-xs font-bold text-slate-900">Post as a business</span><span id="pub-biz-sub" class="block text-[11px] text-slate-500"></span></span>
+</label>
+<div id="pub-products-wrap" class="hidden">
+<p class="text-[11px] font-semibold text-slate-700 mb-2">Pick the product or service</p>
+<div id="pub-products" class="flex gap-2 overflow-x-auto no-scrollbar select-none pb-1"></div>
+</div>
+</div>
+<div class="p-4"><button type="button" id="publish-confirm" class="w-full py-2.5 rounded-xl bg-teal-700 text-white font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed">Publish</button></div>
+</div>
+</div>
+<div id="publish-toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
+<!-- Club & designation sheet -->
+<div id="postas-sheet" class="fixed inset-0 z-50 bg-black/60 flex flex-col justify-end hidden">
+<div class="flex-1" data-close></div>
+<div class="bg-white rounded-t-3xl w-full max-h-[85vh] flex flex-col">
+<div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mt-3 mb-1"></div>
+<div class="px-5 py-3 flex items-start justify-between gap-3">
+<div><h3 class="text-sm font-bold text-slate-900">Post in a club</h3><p class="text-[11px] text-slate-500">Pick a club, then the designation your post header will show.</p></div>
+<button type="button" data-close aria-label="Close" class="w-7 h-7 rounded-full bg-slate-100 text-slate-500 text-xs font-bold flex-shrink-0">✕</button>
+</div>
+<div id="postas-list" class="overflow-y-auto px-5 pb-2 no-scrollbar"></div>
+<div class="p-4"><button type="button" data-close class="w-full py-2.5 rounded-xl bg-teal-700 text-white font-bold text-xs">Done</button></div>
+</div>
+</div>
+<script src="post_context.js"></script>
+<script>
+(function () {
+  var C = POST_CTX, ctx = C.load();
+  function $(id) { return document.getElementById(id); }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function open(id) { $(id).classList.remove('hidden'); }
+  document.querySelectorAll('[data-close]').forEach(function (el) {
+    el.addEventListener('click', function () { el.closest('.fixed').classList.add('hidden'); });
+  });
+
+  function paint() {
+    var company = C.companyOf(ctx.role);
+    $('postas-role').textContent = ctx.role;
+    $('postas-club').textContent = ctx.club;
+    var p = ctx.product;
+    $('product-card').classList.toggle('hidden', !p);
+    $('product-card').classList.toggle('flex', !!p);
+    if (p) {
+      $('product-name').textContent = p.name;
+      $('product-meta').textContent = p.kind + ' \u00b7 ' + p.company + ' \u00b7 ' + p.note;
+    }
+    $('product-row-hint').textContent = 'From ' + company;
+    paintProducts();
+  }
+
+  function paintClubs() {
+    var list = $('postas-list'); list.innerHTML = '';
+    Object.keys(C.CLUBS).forEach(function (name) {
+      var on = name === ctx.club;
+      var html = '<label class="flex items-center gap-3 py-2 cursor-pointer">' +
+        '<input type="radio" name="pa-club" class="text-teal-700 focus:ring-teal-600" value="' + esc(name) + '"' + (on ? ' checked' : '') + '>' +
+        '<span class="text-sm text-slate-900 flex-1">' + esc(name) + '</span>' +
+        '<span class="text-[11px] text-slate-400">' + C.CLUBS[name].members + '</span></label>';
+      if (on) {
+        html += '<div class="ml-[7px] mb-2 pl-5 border-l-2 border-slate-100">';
+        C.CLUBS[name].roles.forEach(function (r) {
+          html += '<label class="flex items-center gap-3 py-1.5 cursor-pointer">' +
+            '<input type="radio" name="pa-role" class="text-teal-700 focus:ring-teal-600" value="' + esc(r) + '"' + (r === ctx.role ? ' checked' : '') + '>' +
+            '<span class="text-xs text-slate-800">' + esc(r) + '</span></label>';
+        });
+        html += '</div>';
+      }
+      list.insertAdjacentHTML('beforeend', html);
+    });
+  }
+  $('postas-list').addEventListener('change', function (e) {
+    if (e.target.name === 'pa-club') { C.setPostAs(ctx, e.target.value, ctx.role); paintClubs(); }
+    else { C.setPostAs(ctx, ctx.club, e.target.value); }
+    paint();
+  });
+  $('postas-btn').addEventListener('click', function () { paintClubs(); open('postas-sheet'); });
+
+  function paintProducts() { renderTiles($('product-row')); if (!$('publish-sheet').classList.contains('hidden')) paintPublish(); }
+  function renderTiles(row) {
+    var company = C.companyOf(ctx.role), items = C.PRODUCTS[company] || [];
+    row.innerHTML = items.length ? '' : '<p class="text-xs text-slate-500 py-2">No products or services listed for ' + esc(company) + ' yet.</p>';
+    items.forEach(function (it, i) {
+      var on = !!(ctx.product && ctx.product.name === it.name);
+      row.insertAdjacentHTML('beforeend',
+        '<button type="button" data-i="' + i + '" aria-pressed="' + on + '" class="relative w-20 h-20 overflow-hidden shrink-0 rounded-xl border-2 p-1 flex flex-col items-center justify-center gap-1 text-center ' +
+        (on ? 'border-teal-600 bg-teal-50' : 'border-slate-200 bg-white') + '">' +
+        (on ? '<span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-teal-600 text-white text-[9px] font-bold flex items-center justify-center">✓</span>' : '') +
+        '<span class="w-7 h-7 rounded-lg bg-teal-700 text-white flex items-center justify-center text-xs">🛍</span>' +
+        '<span class="text-[10px] font-semibold leading-tight text-slate-900 line-clamp-2">' + esc(it.name) + '</span>' +
+        '<span class="text-[9px] text-slate-500 leading-none">' + esc(it.kind) + '</span></button>');
+    });
+  }
+  function onTile(e) {
+    var b = e.target.closest('[data-i]'); if (!b) return;
+    var company = C.companyOf(ctx.role), it = C.PRODUCTS[company][+b.getAttribute('data-i')];
+    var same = ctx.product && ctx.product.name === it.name;
+    ctx.product = same ? null : { name: it.name, kind: it.kind, note: it.note, company: company };
+    C.save(ctx); paint();
+  }
+  $('product-row').addEventListener('click', onTile);
+  $('pub-products').addEventListener('click', onTile);
+
+  var kind = 'regular';
+  function paintPublish() {
+    var company = C.companyOf(ctx.role);
+    $('publish-sub').textContent = 'Posting as ' + ctx.role + ' in ' + ctx.club;
+    $('pub-biz-sub').textContent = 'Feature a product or service from ' + company + '.';
+    document.querySelectorAll('.pub-opt').forEach(function (l) {
+      var on = l.getAttribute('data-kind') === kind;
+      l.querySelector('input').checked = on;
+      l.className = 'pub-opt p-3 rounded-2xl border-2 flex items-start gap-3 cursor-pointer ' + (on ? 'border-teal-600 bg-teal-50/60' : 'border-slate-200 bg-white');
+    });
+    var biz = kind === 'business';
+    $('pub-products-wrap').classList.toggle('hidden', !biz);
+    if (biz) renderTiles($('pub-products'));
+    $('publish-confirm').disabled = biz && !ctx.product;
+    $('publish-confirm').textContent = biz ? (ctx.product ? 'Publish as business · ' + ctx.product.name : 'Pick a product to publish') : 'Publish post';
+  }
+  document.querySelectorAll('input[name=pub-kind]').forEach(function (r) {
+    r.addEventListener('change', function () { kind = r.value; paintPublish(); });
+  });
+  $('publish-btn').addEventListener('click', function () {
+    kind = ctx.product ? 'business' : 'regular';
+    open('publish-sheet'); paintPublish();
+  });
+  $('publish-confirm').addEventListener('click', function () {
+    if (kind === 'regular' && ctx.product) { ctx.product = null; C.save(ctx); paint(); }
+    $('publish-sheet').classList.add('hidden');
+    var t = $('publish-toast');
+    t.textContent = kind === 'business' ? 'Posted as ' + C.companyOf(ctx.role) + ' · ' + ctx.product.name : 'Post published in ' + ctx.club;
+    t.classList.remove('hidden');
+    setTimeout(function () { location.href = 'screen_4.html'; }, 1200);
+  });
+  $('product-remove').addEventListener('click', function () { ctx.product = null; C.save(ctx); paint(); });
+
+  paint();
+})();
+</script>
+</body></html>

@@ -1,0 +1,475 @@
+-<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Feed — Onboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005B63',
+        'on-primary': '#FFFFFF',
+        'primary-muted': '#7AA7AC',
+        'accent': '#FFD200',
+        'whatsapp': '#25D366',
+        'error': '#DC3733',
+        'toggle-track': '#B8C4C2',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#191C1D',
+        'light-on-surface-variant': '#5C5F5F',
+        'light-on-surface-muted': '#747676',
+        'light-surface-input': '#F3F4FA',
+        'dark-surface': '#191C1D',
+        'dark-on-surface': '#EFF1F1',
+        'dark-on-surface-variant': '#C4C7C7',
+        'dark-on-surface-muted': '#8E9191',
+        'dark-surface-input': '#293233',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'code-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Lato:wght@400;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-[884px] w-full bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&h=160&fit=crop&crop=faces" alt="Hrishikeshk Rajan" class="w-10 h-10 rounded-full object-cover border-2 border-accent shrink-0">
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-baseline gap-gutter-xs truncate">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Hi,</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Hrishikeshk Rajan</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[14px] text-primary">location_on</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Thekkumbhagom</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-lg shrink-0">
+        <button type="button" aria-label="Notifications" class="relative text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]">notifications</span>
+          <span data-design-text-token="label-sm" class="absolute -top-1.5 -right-2 px-1.5 py-0.5 rounded-full bg-accent text-light-on-surface font-label text-label-sm leading-none tabular-nums">34</span>
+        </button>
+        <button type="button" aria-label="Scan QR code" class="text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]">qr_code_scanner</span>
+        </button>
+        <button type="button" aria-label="Messages" class="text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]">chat_bubble_outline</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Feed -->
+    <main class="flex-1 flex flex-col pb-20">
+      <!-- Story Input & Discover Hub -->
+      <section aria-label="Create post and discover" class="border-t-4 border-light-surface-input px-gutter-lg py-gutter-lg flex items-center gap-gutter-sm bg-light-surface">
+        <input type="text" placeholder="Inspire with your story..." aria-label="Inspire with your story" class="flex-1 min-w-0 h-10 px-gutter-md rounded-md bg-light-surface-input border-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:ring-2 focus:ring-primary">
+        <button type="button" class="h-10 px-gutter-md rounded-md bg-primary text-on-primary font-label text-label-md flex items-center gap-gutter-xs shrink-0 transition-opacity duration-state-change ease-state-change hover:opacity-95">
+          <span class="material-symbols-outlined text-[18px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-md">Discover Hub</span>
+        </button>
+      </section>
+
+      <!-- Feed Post 1 -->
+      <article class="px-gutter-lg py-gutter-lg border-t-4 border-light-surface-input flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded-full bg-light-surface-input flex items-center justify-center shrink-0 border border-light-surface-input">
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">landscape</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">shibu s</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">Bluepeak Studios</span>
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-muted">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">14 hr ago ·</span>
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">public</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Public</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button type="button" class="px-gutter-md py-1 rounded-full bg-light-surface-input text-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:opacity-90">
+              <span data-design-text-token="label-md">+ Follow</span>
+            </button>
+            <button type="button" aria-label="More options" class="text-light-on-surface-muted p-1">
+              <span class="material-symbols-outlined text-[20px]">more_vert</span>
+            </button>
+          </div>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+          Empower your team by developing clear Standard Operating Procedures (SOPs) that detail operational tasks, enabling you to delegate confidently while fostering a culture of accountability...
+          <button type="button" class="font-label text-label-md text-primary">more</button>
+        </p>
+
+        <div class="flex items-center justify-between pt-gutter-xs">
+          <div class="flex items-center gap-gutter-xl text-light-on-surface-variant">
+            <button type="button" aria-label="Like post" class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[20px]">thumb_up</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">1</span>
+            </button>
+            <button type="button" aria-label="Comment on post" class="flex items-center">
+              <span class="material-symbols-outlined text-[20px]">chat_bubble_outline</span>
+            </button>
+            <button type="button" aria-label="Repost" class="flex items-center">
+              <span class="material-symbols-outlined text-[20px]">repeat</span>
+            </button>
+            <button type="button" aria-label="Share on WhatsApp" class="flex items-center">
+              <span class="material-symbols-outlined text-[20px]">share</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs text-light-on-surface-muted">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160&h=160&fit=crop&crop=faces" alt="Viewer" class="w-5 h-5 rounded-full object-cover">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">75</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Feed Post (copied from club feed) -->
+      <article class="border-t-4 border-light-surface-input bg-white shadow-[0_2px_10px_rgba(0,0,0,0.03),0_1px_3px_rgba(0,0,0,0.02)] overflow-hidden flex flex-col" data-purpose="feed-post-showcase"><div class="p-3.5 pb-2 flex items-start justify-between gap-2 px-4"><div class="flex items-start gap-2.5 min-w-0 flex-1"><div class="relative flex-shrink-0"><img alt="Arjun Hari" class="w-10 h-10 rounded-full object-cover ring-2 ring-amber-400 p-0.5 bg-amber-50" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=160&h=160&fit=crop&crop=faces"><div class="absolute -bottom-1 -right-1 w-4 h-4 rounded bg-slate-900 text-white flex items-center justify-center border border-white"><span class="text-[8px] font-bold">W</span></div></div><div class="flex flex-col min-w-0 flex-1"><div class="flex items-center gap-1 min-w-0 flex-wrap"><span class="text-xs font-bold text-slate-900 truncate">Arjun Hari</span><span class="text-[9px] px-1 py-0.5 rounded bg-amber-100 text-amber-800 font-bold uppercase leading-none">GOLD</span><span class="text-[9px] px-1 py-0.5 rounded bg-teal-50 text-teal-700 font-semibold leading-none">Expert</span></div><div class="flex items-center gap-1 mt-0.5 flex-wrap"><!-- <span class="text-[9px] px-1 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold leading-none">Mentor</span> --></div><p class="text-[11px] text-slate-500 mt-0.5">Founder &amp; CEO at WUDI Datatech</p><div class="flex items-center gap-1 text-[10px] text-slate-400 mt-0.5"><span class="">18m ago</span><!-- <span class="">•</span><a href="#" class="inline-flex items-center gap-0.5 text-teal-700 font-semibold hover:underline"><span class="material-symbols-outlined text-[11px]">workspaces</span>PCB &amp; Hardware</a> --><span class="">•</span><span class="flex items-center gap-0.5"><svg class="w-2.5 h-2.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" x2="22" y1="12" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>Public</span></div></div></div><div class="flex items-center gap-1 flex-shrink-0"><button class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 hover:bg-teal-100 transition active:scale-95">+ Follow</button><button class="p-1 text-slate-400 hover:text-slate-600 rounded" title="Options"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"></path></svg></button></div></div><div class="px-3.5 pb-2.5 px-4"><p class="text-xs text-slate-800 leading-relaxed">Excited to showcase our enterprise IoT analytics suite tailored for Kerala's leading manufacturing units! 🚀 Industrial automation with real-time SCADA sync, predictive downtime diagnostics &amp; zero cloud lock-in.</p><div class="flex flex-wrap items-center gap-1 mt-2"><a class="inline-flex items-center px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 text-[10px] font-semibold hover:bg-teal-100 transition" href="#">#VentureKerala</a><a class="inline-flex items-center px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 text-[10px] font-semibold hover:bg-teal-100 transition" href="#">#IndustrialIoT</a><a class="inline-flex items-center px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 text-[10px] font-semibold hover:bg-teal-100 transition" href="#">#CloudComputing</a></div></div><div class="bg-slate-50 border-t border-slate-100 overflow-hidden"><div class="relative w-full h-44 bg-slate-900"><img alt="Enterprise IoT Hardware Controller Box" class="w-full h-full object-cover opacity-90" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=400&fit=crop"><div class="absolute top-2 left-2 flex items-center px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-sm shadow-sm"><span class="text-[9px] font-bold text-slate-900 tracking-wider uppercase">CLOUD COMPUTING</span></div></div><div class="px-3.5 pt-2.5 pb-1 bg-white flex items-center justify-between gap-2"><div class="min-w-0 flex-1"><h3 class="text-xs font-bold text-slate-900 leading-snug">Enterprise Cloud &amp; Edge IoT Monitoring Suite</h3><p class="text-[10px] text-slate-500 mt-0.5">Verified B2B Solution • Turnkey Industry 4.0</p></div><div class="flex items-center gap-1.5 flex-shrink-0"><button class="h-8 px-2.5 rounded-sm bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm active:scale-95 transition"><svg class="w-3 h-3 text-amber-300 fill-current" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg><span class="">Enquire</span></button><button class="h-8 px-2 rounded-sm bg-teal-50 hover:bg-teal-100 text-teal-700 text-[11px] font-semibold flex items-center gap-0.5 border border-teal-200/50 active:scale-95 transition"><span class="">Details</span><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17l10-10M7 7h10v10"></path></svg></button></div></div></div><div class="px-2 pt-0 pb-1 flex items-center justify-start gap-1 text-slate-500 text-xs font-semibold"><button aria-label="Like" title="Like" class="flex items-center p-2 rounded-lg hover:bg-slate-50 hover:text-teal-700 transition"><svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button aria-label="Comment" title="Comment" class="flex items-center p-2 rounded-lg hover:bg-slate-50 hover:text-teal-700 transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button aria-label="Repost" title="Repost" class="flex items-center p-2 rounded-lg hover:bg-slate-50 hover:text-teal-700 transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button aria-label="Share" title="Share" class="flex items-center p-2 rounded-lg hover:bg-slate-50 hover:text-teal-700 transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="22" x2="11" y1="2" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></button><span class="ml-auto pr-2 inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-400" title="Views"><div class="flex items-center -space-x-1.5"><img alt="Rajesh Kumar" class="w-4 h-4 rounded-full object-cover border border-white" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop&crop=faces"><img alt="Deepa Nair" class="w-4 h-4 rounded-full object-cover border border-white" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&h=80&fit=crop&crop=faces"></div><svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"></path></svg>1.8k</span></div></article>
+
+      <!-- PEOPLE YOU MAY KNOW (commented out)
+      <section aria-label="People you may know" class="px-gutter-lg py-gutter-lg border-t-4 border-light-surface-input flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span aria-hidden="true" class="w-1 h-4 rounded-full bg-primary"></span>
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase tracking-wide">
+              PEOPLE YOU MAY KNOW
+            </h2>
+          </div>
+          <button type="button" class="flex items-center gap-0.5 text-primary font-label text-label-md">
+            <span data-design-text-token="label-md">View All</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          
+          <div class="rounded-md border border-light-surface-input bg-light-surface shadow-sm overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="h-14 bg-primary"></div>
+              <div class="px-gutter-md pb-gutter-md -mt-8 flex flex-col items-center text-center gap-gutter-sm">
+                <div class="w-16 h-16 rounded-full bg-light-surface-input border-2 border-light-surface flex items-center justify-center">
+                  <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">ST</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">SHIJO THOMAS</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted"> </span>
+                </div>
+              </div>
+            </div>
+            <div class="px-gutter-md pb-gutter-md">
+              <button type="button" class="w-full h-9 rounded-full bg-primary text-on-primary font-label text-label-md flex items-center justify-center">
+                <span data-design-text-token="label-md">Follow</span>
+              </button>
+            </div>
+          </div>
+
+          
+          <div class="rounded-md border border-light-surface-input bg-light-surface shadow-sm overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative h-14 bg-primary">
+                <span data-design-text-token="label-sm" class="absolute top-2 right-2 px-gutter-sm py-0.5 rounded-sm bg-accent text-light-on-surface font-label text-label-sm uppercase">GOLD</span>
+              </div>
+              <div class="relative z-10 px-gutter-md pb-gutter-md -mt-8 flex flex-col items-center text-center gap-gutter-sm">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=160&h=160&fit=crop&crop=faces" alt="Amrutha" class="w-16 h-16 rounded-full object-cover border-2 border-accent">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Amrutha</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">No.1 Club</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-gutter-md pb-gutter-md">
+              <button type="button" class="w-full h-9 rounded-full bg-primary text-on-primary font-label text-label-md flex items-center justify-center">
+                <span data-design-text-token="label-md">Follow</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      -->
+
+      <!-- Feed Post 2 -->
+      <article class="px-gutter-lg py-gutter-lg border-t-4 border-light-surface-input flex flex-col gap-gutter-md">
+        <!-- Repost banner -->
+        <div class="flex items-center gap-gutter-xs text-light-on-surface-muted -mb-gutter-xs">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=faces" alt="Elon Musk" class="w-5 h-5 rounded-full object-cover shrink-0">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm"><span class="font-semibold text-light-on-surface-variant">Elon Musk</span> reposted this</span>
+        </div>
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded-full bg-light-surface-input flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px] text-error" aria-hidden="true">trending_up</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Reejith</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">Founder &amp; Digital Marketing Consultant @ ...</span>
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-muted">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">1 hr ago ·</span>
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">public</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Public</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button type="button" class="px-gutter-md py-1 rounded-full bg-light-surface-input text-primary font-label text-label-md">
+              <span data-design-text-token="label-md">+ Follow</span>
+            </button>
+            <div class="relative">
+              <button id="reejith-menu-btn" type="button" aria-label="More options" aria-haspopup="menu" aria-expanded="false" class="text-light-on-surface-muted p-1">
+                <span class="material-symbols-outlined text-[20px]">more_vert</span>
+              </button>
+              <div id="reejith-menu" role="menu" class="hidden absolute right-0 top-8 z-30 w-48 rounded-md bg-light-surface border border-light-surface-input shadow-lg py-1">
+                <button id="report-open" type="button" role="menuitem" class="w-full px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-left text-error font-label text-label-md hover:bg-light-surface-input">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">flag</span>
+                  <span data-design-text-token="label-md">Report this post</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+          Here&#39;s a question worth asking before investing more money in advertising....
+          <button type="button" class="font-label text-label-md text-primary">more</button>
+        </p>
+
+        <div class="flex items-center justify-between pt-gutter-xs">
+          <div class="flex items-center gap-gutter-xl text-light-on-surface-variant">
+            <button type="button" aria-label="Like post" class="flex items-center">
+              <span class="material-symbols-outlined text-[20px]">thumb_up</span>
+            </button>
+            <button type="button" aria-label="Comment on post" class="flex items-center">
+              <span class="material-symbols-outlined text-[20px]">chat_bubble_outline</span>
+            </button>
+            <button type="button" aria-label="Repost" class="flex items-center">
+              <span class="material-symbols-outlined text-[20px]">repeat</span>
+            </button>
+            <button type="button" aria-label="Share" class="flex items-center">
+              <span class="material-symbols-outlined text-[20px]">share</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs text-light-on-surface-muted">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">7</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Feed Post 3 -->
+      <article class="px-gutter-lg py-gutter-lg border-t-4 border-light-surface-input flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&h=160&fit=crop&crop=faces" alt="Asok Kumar TB" class="w-10 h-10 rounded-full object-cover shrink-0">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Asok Kumar TB</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">Fruit plants miyawaki forest creator</span>
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-muted">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">3 hr ago ·</span>
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">public</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Public</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button type="button" class="px-gutter-md py-1 rounded-full bg-light-surface-input text-primary font-label text-label-md">
+              <span data-design-text-token="label-md">+ Follow</span>
+            </button>
+            <button type="button" aria-label="More options" class="text-light-on-surface-muted p-1">
+              <span class="material-symbols-outlined text-[20px]">more_vert</span>
+            </button>
+          </div>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+          A Miyawaki forest grows up to 10x faster and becomes 30x denser than a conventional plantation. Here&#39;s our latest 2,000-sapling plot after just 8 months of growth...
+          <button type="button" class="font-label text-label-md text-primary">more</button>
+        </p>
+
+        <div class="grid grid-cols-2 gap-0.5 -mx-gutter-lg overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&h=450&fit=crop" alt="Miyawaki forest plot" class="w-full aspect-[4/3] object-cover">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&h=450&fit=crop" alt="Fruit plant saplings" class="w-full aspect-[4/3] object-cover">
+        </div>
+
+        <div class="flex items-center justify-between pt-gutter-xs">
+          <div class="flex items-center gap-gutter-xl text-light-on-surface-variant">
+            <button type="button" aria-label="Like post" class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[20px]">thumb_up</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">24</span>
+            </button>
+            <button type="button" aria-label="Comment on post" class="flex items-center">
+              <span class="material-symbols-outlined text-[20px]">chat_bubble_outline</span>
+            </button>
+            <button type="button" aria-label="Repost" class="flex items-center">
+              <span class="material-symbols-outlined text-[20px]">repeat</span>
+            </button>
+            <button type="button" aria-label="Share" class="flex items-center">
+              <span class="material-symbols-outlined text-[20px]">share</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs text-light-on-surface-muted">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">312</span>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Floating Assistant Button -->
+    <button type="button" aria-label="Open assistant" class="fixed bottom-20 right-4 z-30 w-12 h-12 rounded-full bg-primary text-on-primary shadow-lg flex items-center justify-center gap-1.5">
+      <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+    </button>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="sticky bottom-0 z-20 bg-light-surface border-t border-light-surface-input px-gutter-sm py-gutter-sm grid grid-cols-5">
+      <button type="button" class="flex flex-col items-center gap-0.5 text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Feed</span>
+      </button>
+      <button type="button" class="flex flex-col items-center gap-0.5 text-light-on-surface-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">hub</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Network</span>
+      </button>
+      <button type="button" class="relative flex flex-col items-center gap-0.5 text-light-on-surface-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">eco</span>
+        <span aria-hidden="true" class="absolute top-0 right-5 w-2 h-2 rounded-full bg-error"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Grow</span>
+      </button>
+      <button type="button" class="flex flex-col items-center gap-0.5 text-light-on-surface-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">play_circle</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Academy</span>
+      </button>
+      <button type="button" class="flex flex-col items-center gap-0.5 text-light-on-surface-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_today</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Events</span>
+      </button>
+    </nav>
+  </div>
+
+
+
+  <!-- Report Post Sheet -->
+  <div id="report-sheet" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="report-title">
+    <div data-report-close class="absolute inset-0 bg-light-on-surface/50"></div>
+    <div class="absolute bottom-0 inset-x-0 bg-light-surface rounded-t-xl px-page-margin pt-gutter-md pb-gutter-xl">
+      <div class="flex justify-center"><span class="w-10 h-1 rounded-full bg-light-surface-input"></span></div>
+      <div id="report-form">
+        <div class="flex items-center justify-between mt-gutter-md">
+          <h3 id="report-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Report this post</h3>
+          <button type="button" data-report-close aria-label="Close" class="text-light-on-surface-muted"><span class="material-symbols-outlined text-[22px]">close</span></button>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Why are you reporting this post?</p>
+        <div class="mt-gutter-md flex flex-col">
+          <label class="flex items-center gap-gutter-md py-gutter-sm cursor-pointer"><input type="radio" name="report-reason" value="spam" class="text-primary focus:ring-primary"><span data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">Spam or misleading</span></label>
+          <label class="flex items-center gap-gutter-md py-gutter-sm cursor-pointer"><input type="radio" name="report-reason" value="harassment" class="text-primary focus:ring-primary"><span data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">Harassment or hate</span></label>
+          <label class="flex items-center gap-gutter-md py-gutter-sm cursor-pointer"><input type="radio" name="report-reason" value="scam" class="text-primary focus:ring-primary"><span data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">Scam or fraud</span></label>
+          <label class="flex items-center gap-gutter-md py-gutter-sm cursor-pointer"><input type="radio" name="report-reason" value="inappropriate" class="text-primary focus:ring-primary"><span data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">Inappropriate content</span></label>
+          <label class="flex items-center gap-gutter-md py-gutter-sm cursor-pointer"><input type="radio" name="report-reason" value="other" class="text-primary focus:ring-primary"><span data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">Something else</span></label>
+        </div>
+        <button id="report-submit" type="button" disabled class="mt-gutter-lg w-full h-[52px] rounded-md bg-primary text-on-primary font-label text-label-lg flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed">
+          <span data-design-text-token="label-lg">Submit report</span>
+        </button>
+      </div>
+      <div id="report-done" class="hidden flex-col items-center text-center py-gutter-xl gap-gutter-sm">
+        <span class="material-symbols-outlined text-[40px] text-primary" aria-hidden="true">check_circle</span>
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Thanks for reporting</h3>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">We'll review this post and take action if it breaks our guidelines.</p>
+        <button type="button" data-report-close class="mt-gutter-md w-full h-[52px] rounded-md bg-light-surface-input text-primary font-label text-label-lg">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('reejith-menu-btn');
+      var menu = document.getElementById('reejith-menu');
+      var sheet = document.getElementById('report-sheet');
+      var form = document.getElementById('report-form');
+      var done = document.getElementById('report-done');
+      var submit = document.getElementById('report-submit');
+      function setMenu(open) { menu.classList.toggle('hidden', !open); menuBtn.setAttribute('aria-expanded', String(open)); }
+      function openSheet() {
+        setMenu(false);
+        form.classList.remove('hidden'); done.classList.add('hidden'); done.classList.remove('flex');
+        document.querySelectorAll('input[name="report-reason"]').forEach(function (r) { r.checked = false; });
+        submit.disabled = true;
+        sheet.classList.remove('hidden');
+      }
+      function closeSheet() { sheet.classList.add('hidden'); }
+      menuBtn.addEventListener('click', function (e) { e.stopPropagation(); setMenu(menu.classList.contains('hidden')); });
+      document.addEventListener('click', function (e) { if (!menu.contains(e.target)) setMenu(false); });
+      document.getElementById('report-open').addEventListener('click', openSheet);
+      sheet.querySelectorAll('[data-report-close]').forEach(function (el) { el.addEventListener('click', closeSheet); });
+      document.querySelectorAll('input[name="report-reason"]').forEach(function (r) { r.addEventListener('change', function () { submit.disabled = false; }); });
+      submit.addEventListener('click', function () { form.classList.add('hidden'); done.classList.remove('hidden'); done.classList.add('flex'); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeSheet(); setMenu(false); } });
+    })();
+  </script>
+
+</body></html>

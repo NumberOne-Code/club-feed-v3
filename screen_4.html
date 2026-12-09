@@ -122,7 +122,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <main class="flex-1 flex flex-col pb-20">
       <!-- Story Input & Discover Hub -->
       <section aria-label="Create post and discover" class="border-t-4 border-light-surface-input px-gutter-lg py-gutter-lg flex items-center gap-gutter-sm bg-light-surface">
-        <input type="text" placeholder="Inspire with your story..." aria-label="Inspire with your story" class="flex-1 min-w-0 h-10 px-gutter-md rounded-md bg-light-surface-input border-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:ring-2 focus:ring-primary">
+        <input type="text" readonly onclick="location.href='create_post.html'" placeholder="Inspire with your story..." aria-label="Inspire with your story" class="flex-1 min-w-0 h-10 px-gutter-md rounded-md bg-light-surface-input border-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:ring-2 focus:ring-primary cursor-pointer">
         <button type="button" class="h-10 px-gutter-md rounded-md bg-primary text-on-primary font-label text-label-md flex items-center gap-gutter-xs shrink-0 transition-opacity duration-state-change ease-state-change hover:opacity-95">
           <span class="material-symbols-outlined text-[18px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
           <span data-design-text-token="label-md">Discover Hub</span>
@@ -130,7 +130,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Post-in group selector (a post always has at least one group) -->
-      <div class="px-gutter-lg pb-gutter-md -mt-gutter-sm bg-light-surface">
+      <div hidden style="display:none" class="px-gutter-lg pb-gutter-md -mt-gutter-sm bg-light-surface">
         <button id="postin-btn" type="button" class="flex items-center gap-gutter-xs text-light-on-surface-variant font-label text-label-md">
           <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">workspaces</span>
           <span>Post in:</span>
@@ -140,7 +140,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <!-- Group filter -->
-      <section aria-label="Filter by group" class="no-scrollbar px-gutter-lg py-gutter-sm bg-light-surface flex items-center gap-gutter-sm overflow-x-auto">
+      <section hidden style="display:none" aria-label="Filter by group" class="no-scrollbar px-gutter-lg py-gutter-sm bg-light-surface flex items-center gap-gutter-sm overflow-x-auto">
         <button type="button" data-filter="all" class="h-8 px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-md shrink-0">All</button><button type="button" data-filter="Founders Circle" class="h-8 px-gutter-md rounded-full bg-light-surface-input text-light-on-surface font-label text-label-md shrink-0">Founders Circle</button><button type="button" data-filter="Hardware &amp; IoT" class="h-8 px-gutter-md rounded-full bg-light-surface-input text-light-on-surface font-label text-label-md shrink-0">Hardware &amp; IoT</button><button type="button" data-filter="Tech Builders" class="h-8 px-gutter-md rounded-full bg-light-surface-input text-light-on-surface font-label text-label-md shrink-0">Tech Builders</button><button type="button" data-filter="Green Ventures" class="h-8 px-gutter-md rounded-full bg-light-surface-input text-light-on-surface font-label text-label-md shrink-0">Green Ventures</button>
       </section>
 
@@ -393,7 +393,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
         <span data-design-text-token="label-sm" class="font-label text-label-sm">Feed</span>
       </button>
-      <button type="button" class="flex flex-col items-center gap-0.5 text-light-on-surface-muted">
+      <button type="button" onclick="location.href='network_tab.html'" class="flex flex-col items-center gap-0.5 text-light-on-surface-muted">
         <span class="material-symbols-outlined text-[22px]" aria-hidden="true">hub</span>
         <span data-design-text-token="label-sm" class="font-label text-label-sm">Network</span>
       </button>
@@ -474,6 +474,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+  <script src="post_context.js"></script>
   <!-- Post-in sheet -->
   <div id="postin-sheet" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="postin-title">
     <div data-sheet-close class="absolute inset-0 bg-light-on-surface/50"></div>
@@ -483,7 +484,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <h3 id="postin-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Post in a club</h3>
         <button type="button" data-sheet-close aria-label="Close" class="text-light-on-surface-muted"><span class="material-symbols-outlined text-[22px]">close</span></button>
       </div>
-      <p id="postin-hint" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Every post belongs to one club. Choose where this goes.</p>
+      <p id="postin-hint" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Pick a club, then the designation your post header will show.</p>
       <div id="postin-list" class="mt-gutter-md flex flex-col"></div>
       <button type="button" data-sheet-close class="mt-gutter-lg w-full h-[52px] rounded-md bg-primary text-on-primary font-label text-label-lg">Done</button>
     </div>
@@ -491,13 +492,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      var GROUPS = {
-        'Founders Circle': { members: '1.2k members', joined: true },
-        'Hardware & IoT': { members: '412 members', joined: false },
-        'Tech Builders': { members: '868 members', joined: false },
-        'Growth & Hustle': { members: '540 members', joined: false },
-        'Green Ventures': { members: '156 members', joined: false }
-      };
+      var GROUPS = POST_CTX.CLUBS;
       function $(id) { return document.getElementById(id); }
       function esc(t) { return t.replace(/&/g, '&amp;'); }
       function openSheet(el) { el.classList.remove('hidden'); }
@@ -523,21 +518,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (e.key === 'Escape') $('postin-sheet').classList.add('hidden');
       });
 
-      var selected = 'Founders Circle';
+      var ctx = POST_CTX.load();
+      var selected = ctx.club;
+      var role = ctx.role;
       var list = $('postin-list');
-      Object.keys(GROUPS).forEach(function (name) {
-        var l = document.createElement('label');
-        l.className = 'flex items-center gap-gutter-md py-gutter-sm cursor-pointer';
-        l.innerHTML = '<input type="radio" name="postin-club" class="text-primary focus:ring-primary" value="' + esc(name) + '"' + (name === selected ? ' checked' : '') + '>' +
-          '<span class="font-body text-body-lg text-light-on-surface flex-1">' + esc(name) + '</span>' +
-          '<span class="font-label text-label-sm text-light-on-surface-muted">' + GROUPS[name].members + '</span>';
-        list.appendChild(l);
-      });
+      function save() { POST_CTX.setPostAs(ctx, selected, role); }
+      function paintLabel() {
+        $('postin-label').textContent = selected + ' · ' + role;
+      }
+      function paintList() {
+        list.innerHTML = '';
+        Object.keys(GROUPS).forEach(function (name) {
+          var on = name === selected;
+          var wrap = document.createElement('div');
+          var l = document.createElement('label');
+          l.className = 'flex items-center gap-gutter-md py-gutter-sm cursor-pointer';
+          l.innerHTML = '<input type="radio" name="postin-club" class="text-primary focus:ring-primary" value="' + esc(name) + '"' + (on ? ' checked' : '') + '>' +
+            '<span class="font-body text-body-lg text-light-on-surface flex-1">' + esc(name) + '</span>' +
+            '<span class="font-label text-label-sm text-light-on-surface-muted">' + GROUPS[name].members + '</span>';
+          wrap.appendChild(l);
+          if (on) {
+            var sub = document.createElement('div');
+            sub.className = 'ml-[30px] mb-gutter-sm pl-gutter-md border-l-2 border-light-surface-input flex flex-col';
+            GROUPS[name].roles.forEach(function (r) {
+              var s2 = document.createElement('label');
+              s2.className = 'flex items-center gap-gutter-md py-gutter-xs cursor-pointer';
+              s2.innerHTML = '<input type="radio" name="postas-role" class="text-primary focus:ring-primary" value="' + esc(r) + '"' + (r === role ? ' checked' : '') + '>' +
+                '<span class="font-body text-body-md text-light-on-surface">' + esc(r) + '</span>';
+              sub.appendChild(s2);
+            });
+            wrap.appendChild(sub);
+          }
+          list.appendChild(wrap);
+        });
+      }
       list.addEventListener('change', function (e) {
-        selected = e.target.value;
-        $('postin-label').textContent = selected;
-        $('postin-sheet').classList.add('hidden');
+        if (e.target.name === 'postin-club') {
+          selected = e.target.value;
+          if (GROUPS[selected].roles.indexOf(role) === -1) role = GROUPS[selected].roles[0];
+          paintList();
+        } else {
+          role = e.target.value;
+        }
+        paintLabel(); save();
       });
+      paintList(); paintLabel(); save();
       $('postin-btn').addEventListener('click', function () { openSheet($('postin-sheet')); });
 
       paintJoins();
