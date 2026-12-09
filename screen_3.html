@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suggested Clubs — Onboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005B63',
+        'on-primary': '#FFFFFF',
+        'primary-muted': '#7AA7AC',
+        'accent': '#FFD200',
+        'whatsapp': '#25D366',
+        'error': '#DC3733',
+        'toggle-track': '#B8C4C2',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#191C1D',
+        'light-on-surface-variant': '#5C5F5F',
+        'light-on-surface-muted': '#747676',
+        'light-surface-input': '#F3F4FA',
+        'dark-surface': '#191C1D',
+        'dark-on-surface': '#EFF1F1',
+        'dark-on-surface-variant': '#C4C7C7',
+        'dark-on-surface-muted': '#8E9191',
+        'dark-surface-input': '#293233',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'code-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Lato:wght@400;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface px-page-margin pt-10 pb-8 flex flex-col justify-between gap-section" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <main class="flex flex-col gap-gutter-xl">
+      <!-- Header Row -->
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            Suggested Clubs
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Join clubs tailored to your interests. Our official clubs are pre-selected for you.
+          </p>
+        </div>
+
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="location.href='screen_2.html'" aria-label="Go back" class="w-9 h-9 shrink-0 rounded-sm border border-light-on-surface bg-light-surface text-light-on-surface flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-input focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[20px]">undo</span>
+        </button>
+      </header>
+
+      <!-- Club Cards List -->
+      <section aria-label="Club recommendations" class="flex flex-col gap-gutter-md">
+        <!-- Club 1: Official (Default Checked) -->
+        <label class="club-card flex items-center justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-input border border-primary cursor-pointer transition-colors duration-state-change ease-state-change">
+          <div class="flex items-start gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded-sm bg-light-surface text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  Founders Circle
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-accent text-light-on-surface px-gutter-sm py-0.5 rounded-full">
+                  Official
+                </span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Company updates, townhalls, and exclusive member perks.
+              </p>
+            </div>
+          </div>
+          <input type="checkbox" checked class="club-checkbox w-5 h-5 shrink-0 rounded-sm border-light-on-surface-muted text-primary focus:ring-primary">
+        </label>
+
+        <!-- Club 2: Official (Default Checked) -->
+        <label class="club-card flex items-center justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-input border border-primary cursor-pointer transition-colors duration-state-change ease-state-change">
+          <div class="flex items-start gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded-sm bg-light-surface text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">rocket_launch</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  Growth &amp; Hustle
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-accent text-light-on-surface px-gutter-sm py-0.5 rounded-full">
+                  Official
+                </span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Weekly startup playbooks, pitch reviews, and mentor Q&amp;As.
+              </p>
+            </div>
+          </div>
+          <input type="checkbox" checked class="club-checkbox w-5 h-5 shrink-0 rounded-sm border-light-on-surface-muted text-primary focus:ring-primary">
+        </label>
+
+        <!-- Club 3: Optional -->
+        <label class="club-card flex items-center justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-input border border-transparent cursor-pointer transition-colors duration-state-change ease-state-change">
+          <div class="flex items-start gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded-sm bg-light-surface text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">code</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Tech &amp; Product Builders
+              </span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Product teardowns, AI workflows, and engineering discussions.
+              </p>
+            </div>
+          </div>
+          <input type="checkbox" class="club-checkbox w-5 h-5 shrink-0 rounded-sm border-light-on-surface-muted text-primary focus:ring-primary">
+        </label>
+
+        <!-- Club 4: Optional -->
+        <label class="club-card flex items-center justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-input border border-transparent cursor-pointer transition-colors duration-state-change ease-state-change">
+          <div class="flex items-start gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded-sm bg-light-surface text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                City Meetups
+              </span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Local coffee hours, founder mixers, and regional chapter events.
+              </p>
+            </div>
+          </div>
+          <input type="checkbox" class="club-checkbox w-5 h-5 shrink-0 rounded-sm border-light-on-surface-muted text-primary focus:ring-primary">
+        </label>
+      </section>
+    </main>
+
+    <!-- Primary Action -->
+    <footer>
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="location.href='screen_4.html'" class="w-full h-[52px] px-gutter-xl bg-primary text-on-primary rounded-md font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change hover:opacity-95 active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <span data-design-text-token="label-lg">Continue</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var cards = document.querySelectorAll('.club-card');
+      cards.forEach(function (card) {
+        var checkbox = card.querySelector('.club-checkbox');
+        if (!checkbox) return;
+        checkbox.addEventListener('change', function () {
+          card.classList.toggle('border-primary', checkbox.checked);
+          card.classList.toggle('border-transparent', !checkbox.checked);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

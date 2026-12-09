@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Phone — Onboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005B63',
+        'on-primary': '#FFFFFF',
+        'primary-muted': '#7AA7AC',
+        'accent': '#FFD200',
+        'whatsapp': '#25D366',
+        'error': '#DC3733',
+        'toggle-track': '#B8C4C2',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#191C1D',
+        'light-on-surface-variant': '#5C5F5F',
+        'light-on-surface-muted': '#747676',
+        'light-surface-input': '#F3F4FA',
+        'dark-surface': '#191C1D',
+        'dark-on-surface': '#EFF1F1',
+        'dark-on-surface-variant': '#C4C7C7',
+        'dark-on-surface-muted': '#8E9191',
+        'dark-surface-input': '#293233',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'code-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Lato:wght@400;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface px-page-margin pt-10 pb-8 flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <main class="flex flex-col">
+      <!-- Header Row -->
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            Verify Phone
+          </h1>
+          <div class="flex items-center gap-gutter-xs flex-wrap">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">
+              OTP has been sent to +919200000008
+            </p>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+              <circle cx="12" cy="12" r="10" stroke="#25D366" stroke-width="2"></circle>
+              <path d="M9.5 8.5C9.2 8.5 8.8 8.7 8.6 9C8.3 9.4 8.2 10.1 8.5 11C9 12.4 10.3 13.8 11.8 14.5C12.7 14.9 13.5 14.9 14.1 14.6C14.5 14.4 14.8 14 14.9 13.6C15 13.3 14.9 13.1 14.7 13L13.6 12.4C13.4 12.3 13.2 12.4 13 12.6L12.6 13C12.5 13.1 12.3 13.1 12.1 13C11.4 12.7 10.7 12 10.4 11.3C10.3 11.1 10.3 10.9 10.4 10.8L10.8 10.4C11 10.2 11 10 10.9 9.8L10.3 8.7C10.2 8.5 9.9 8.5 9.5 8.5Z" fill="#25D366"></path>
+            </svg>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="location.href='index.html'" aria-label="Edit phone number" class="w-9 h-9 shrink-0 rounded-sm border border-light-on-surface bg-light-surface text-light-on-surface flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-input focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[20px]">undo</span>
+        </button>
+      </header>
+
+      <!-- 6-Digit OTP Input Grid -->
+      <div class="mt-12 grid grid-cols-6 gap-gutter-md" role="group" aria-label="6-digit verification code">
+        <div class="relative h-[56px] rounded-md bg-light-surface-input border border-primary flex items-center justify-center">
+          <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 1" class="w-full h-full bg-transparent border-0 text-center font-code text-code-md text-light-on-surface focus:ring-0">
+          <span aria-hidden="true" class="pointer-events-none absolute w-[1.5px] h-5 bg-light-on-surface-muted/50"></span>
+        </div>
+        <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 2" class="w-full h-[56px] rounded-md bg-light-surface-input border-0 text-center font-code text-code-md text-light-on-surface focus:ring-2 focus:ring-primary">
+        <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 3" class="w-full h-[56px] rounded-md bg-light-surface-input border-0 text-center font-code text-code-md text-light-on-surface focus:ring-2 focus:ring-primary">
+        <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 4" class="w-full h-[56px] rounded-md bg-light-surface-input border-0 text-center font-code text-code-md text-light-on-surface focus:ring-2 focus:ring-primary">
+        <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 5" class="w-full h-[56px] rounded-md bg-light-surface-input border-0 text-center font-code text-code-md text-light-on-surface focus:ring-2 focus:ring-primary">
+        <input type="text" maxlength="1" inputmode="numeric" aria-label="Digit 6" class="w-full h-[56px] rounded-md bg-light-surface-input border-0 text-center font-code text-code-md text-light-on-surface focus:ring-2 focus:ring-primary">
+      </div>
+
+      <!-- Resend Countdown Row -->
+      <div class="mt-10 flex items-center justify-between">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+          Didn&#39;t get OTP?
+        </span>
+        <div class="flex items-center gap-gutter-xl">
+          <span data-design-text-token="code-md" class="font-code text-code-md text-error tabular-nums">
+            00:57
+          </span>
+          <button type="button" disabled class="font-label text-label-md text-light-on-surface-muted cursor-not-allowed">
+            <span data-design-text-token="label-md">Resend</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Primary Action -->
+    <footer>
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="location.href='screen_2.html'" class="w-full h-[52px] px-gutter-xl bg-primary text-on-primary rounded-md font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change hover:opacity-95 active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <span data-design-text-token="label-lg">Verify</span>
+      </button>
+    </footer>
+  </div>
+
+
+</body></html>

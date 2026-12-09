@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Setup — Onboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005B63',
+        'on-primary': '#FFFFFF',
+        'primary-muted': '#7AA7AC',
+        'accent': '#FFD200',
+        'whatsapp': '#25D366',
+        'error': '#DC3733',
+        'toggle-track': '#B8C4C2',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#191C1D',
+        'light-on-surface-variant': '#5C5F5F',
+        'light-on-surface-muted': '#747676',
+        'light-surface-input': '#F3F4FA',
+        'dark-surface': '#191C1D',
+        'dark-on-surface': '#EFF1F1',
+        'dark-on-surface-variant': '#C4C7C7',
+        'dark-on-surface-muted': '#8E9191',
+        'dark-surface-input': '#293233',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'code-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Lato:wght@400;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="px-page-margin pt-8 pb-4">
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+        Take a moment please...
+      </h1>
+    </header>
+
+    <!-- Hero Portrait Collage + Brand Shield -->
+    <section class="relative w-full overflow-hidden">
+      <div class="grid grid-cols-4 gap-0.5 bg-light-surface">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop&crop=faces" alt="Community member portrait" class="w-full aspect-square object-cover grayscale opacity-75">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=faces" alt="Community member portrait" class="w-full aspect-square object-cover grayscale opacity-75">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&crop=faces" alt="Community member portrait" class="w-full aspect-square object-cover grayscale opacity-75">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&h=300&fit=crop&crop=faces" alt="Community member portrait" class="w-full aspect-square object-cover grayscale opacity-75">
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&h=300&fit=crop&crop=faces" alt="Community member portrait" class="w-full aspect-square object-cover grayscale">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&h=300&fit=crop&crop=faces" alt="Community member portrait" class="w-full aspect-square object-cover grayscale">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&h=300&fit=crop&crop=faces" alt="Community member portrait" class="w-full aspect-square object-cover grayscale">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=300&h=300&fit=crop&crop=faces" alt="Community member portrait" class="w-full aspect-square object-cover grayscale">
+      </div>
+
+      <!-- Soft Top Fade -->
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-light-surface via-light-surface/75 to-transparent"></div>
+
+      <!-- Centered Brand Shield Emblem -->
+      <div class="pointer-events-none absolute inset-0 flex items-center justify-center pb-4">
+        <svg width="112" height="128" viewBox="0 0 112 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 10H104V90L56 120L8 90V10Z" stroke="#FFD200" stroke-width="2.5"></path>
+          <path d="M16 18H96V86L56 111L16 86V18Z" fill="#FFD200"></path>
+          <circle cx="56" cy="52" r="15" stroke="#FFFFFF" stroke-width="5.5"></circle>
+          <path d="M30 81C37.5 72.5 46.5 68.5 56 68.5C65.5 68.5 74.5 72.5 82 81" stroke="#005B63" stroke-width="5.5" stroke-linecap="round"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Bottom Sheet Content -->
+    <main class="relative z-10 -mt-6 flex-1 bg-light-surface rounded-t-xl px-page-margin pt-8 pb-8 flex flex-col justify-between gap-section">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-sm w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Your Name</span>
+          <div class="flex items-center w-full h-[52px] px-gutter-lg bg-light-surface-input rounded-md focus-within:ring-2 focus-within:ring-primary">
+            <input type="text" value="Hrishikesh" placeholder="Enter your name" class="w-20 bg-transparent border-0 p-0 text-light-on-surface font-body text-body-lg focus:ring-0">
+            <span aria-hidden="true" class="border-l-2 border-primary h-5"></span>
+          </div>
+        </label>
+
+        <!-- COMPONENT: toggle-label -->
+        <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between w-full cursor-pointer">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Are you an entrepreneur?</span>
+          <button id="entrepreneur-toggle" type="button" role="switch" aria-checked="false" class="relative inline-flex items-center w-[48px] h-[28px] rounded-full bg-toggle-track p-1 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span id="entrepreneur-thumb" class="w-5 h-5 rounded-full bg-light-surface shadow-sm transform transition-transform duration-state-change ease-state-change translate-x-0"></span>
+          </button>
+        </label>
+      </div>
+
+      <!-- Primary Action -->
+      <div>
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="location.href='screen_3.html'" class="w-full h-[52px] px-gutter-xl bg-primary text-on-primary rounded-md font-label text-label-lg flex items-center justify-center transition-colors duration-state-change ease-state-change hover:opacity-95 active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span data-design-text-token="label-lg">Continue</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('entrepreneur-toggle');
+      var thumb = document.getElementById('entrepreneur-thumb');
+      if (!btn || !thumb) return;
+      btn.addEventListener('click', function () {
+        var checked = btn.getAttribute('aria-checked') === 'true';
+        var next = !checked;
+        btn.setAttribute('aria-checked', String(next));
+        btn.classList.toggle('bg-primary', next);
+        btn.classList.toggle('bg-toggle-track', !next);
+        thumb.classList.toggle('translate-x-5', next);
+        thumb.classList.toggle('translate-x-0', !next);
+      });
+    })();
+  </script>
+
+
+</body></html>
